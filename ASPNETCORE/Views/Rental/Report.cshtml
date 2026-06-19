@@ -1,0 +1,66 @@
+﻿@model IEnumerable<ASPNETCORE.Models.RentalDetail>
+
+@{
+    ViewData["Title"] = "Báo Cáo Thuê Sách";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h3 class="card-title mb-0">Báo cáo danh sách thuê sách</h3>
+        </div>
+        <div class="card-body">
+            <form method="get" asp-action="Report" class="row g-3 mb-4 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Từ ngày:</label>
+                    <input type="date" name="startDate" class="form-control" value="@ViewBag.StartDate" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Đến ngày:</label>
+                    <input type="date" name="endDate" class="form-control" value="@ViewBag.EndDate" />
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-primary w-100 fw-bold">Lọc báo cáo</button>
+                </div>
+            </form>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped table-hover text-center align-middle">
+                    <thead class="table-secondary">
+                        <tr>
+                            <th>No</th>
+                            <th>Book name</th>
+                            <th>Rental date</th>
+                            <th>Return date</th>
+                            <th>Customer name</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            int index = 1;
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@(index++)</td>
+                                    <td class="text-start">@item.ComicBook?.Title</td>
+                                    <td>@item.Rental?.RentalDate.ToString("dd/MM/yyyy")</td>
+                                    <td>@item.Rental?.ReturnDate.ToString("dd/MM/yyyy")</td>
+                                    <td class="text-start">@item.Rental?.Customer?.FullName</td>
+                                    <td><span class="badge bg-info text-dark fw-bold">@item.Quantity</span></td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-muted py-4">Không tìm thấy dữ liệu thuê sách trong khoảng thời gian này.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

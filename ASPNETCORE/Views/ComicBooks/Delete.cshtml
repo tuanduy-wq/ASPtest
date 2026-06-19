@@ -1,0 +1,7 @@
+﻿@model ASPNETCORE.Models.ComicBook
+<h2>Xóa truyện</h2>
+<h3>Bạn có chắc chắn muốn xóa cuốn truyện này không?</h3>
+<div>
+    <p><strong>Tên sách:</strong> @Model.Title</p>
+    <form asp-action="Delete"><input type="hidden" asp-for="ComicBookID" /><button type="submit" class="btn btn-danger">Xác nhận Xóa</button></form>
+</div>

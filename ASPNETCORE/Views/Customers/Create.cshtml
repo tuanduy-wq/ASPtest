@@ -1,0 +1,7 @@
+﻿@model ASPNETCORE.Models.Customer
+<h2>Đăng ký thông tin khách hàng</h2>
+<form asp-action="Create">
+    <div class="mb-3"><label>Họ và tên</label><input asp-for="FullName" class="form-control" required /></div>
+    <div class="mb-3"><label>Số điện thoại</label><input asp-for="PhoneNumber" class="form-control" required /></div>
+    <button type="submit" class="btn btn-primary">Đăng ký thành viên</button>
+</form>

@@ -1,0 +1,21 @@
+﻿@model IEnumerable<ASPNETCORE.Models.ComicBook>
+<h2>Danh sách truyện</h2>
+<p><a asp-action="Create" class="btn btn-primary">Thêm truyện mới</a></p>
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Tên sách</th><th>Tác giả</th><th>Giá thuê/Ngày</th><th>Hành động</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model) {
+        <tr>
+            <td>@item.Title</td><td>@item.Author</td><td>@item.PricePerDay</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.ComicBookID" class="btn btn-sm btn-warning">Sửa</a>
+                <a asp-action="Delete" asp-route-id="@item.ComicBookID" class="btn btn-sm btn-danger">Xóa</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
